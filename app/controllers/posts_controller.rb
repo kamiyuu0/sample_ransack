@@ -4,7 +4,7 @@ class PostsController < ApplicationController
   # GET /posts or /posts.json
   def index
     @q = Post.includes(:tags).ransack(params[:q])
-    @posts = @q.result(distinct: true)
+    @posts = @q.result(distinct: true).order(created_at: :desc)
     @all_tags = Tag.order(:name)
   end  # GET /posts/1 or /posts/1.json
   def show
